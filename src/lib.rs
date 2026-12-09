@@ -21,9 +21,15 @@ use fluxer::{FluxerBranch, FluxerPath};
 struct Args {
     /// To use a local instance of the mod, pass the path to the mod entrypoint.
     ///
-    /// e.g. `--local "C:\\Users\\megu\\influx-mod\\dist\\injector.js"`
+    /// e.g. `--local "~/.config/influx/dist/loader.js`
     #[clap(short, long)]
     pub local: Option<String>,
+
+    /// To use a non generic fluxer path, for example app image.
+    ///
+    /// e.g. `--fluxer "~/fluxer.appimage"`
+    #[clap(long, value_enum)]
+    pub fluxer: Option<String>,
 
     /// Which branch of influx to launch.
     ///
@@ -38,8 +44,7 @@ struct Args {
     /// e.g. `-- --start-minimized --enable-blink-features=MiddleClickAutoscroll`
     #[clap(allow_hyphen_values = true, last = true)]
     pub launch_args: Vec<String>,
-    
-    fluxer: Option<String>,
+   
 }
 #[derive(clap::ValueEnum, Debug, Clone)]
 pub enum InfluxBranch {
