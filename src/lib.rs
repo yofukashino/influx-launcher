@@ -1,10 +1,11 @@
+use std::path::PathBuf;
+
 // For compiling the modloader DLL:
 pub use electron_hook::*;
 
 pub mod app_version;
 pub mod constants;
 pub mod fluxer;
-
 
 // Library for the binaries to use:
 #[cfg(windows)]
@@ -37,6 +38,8 @@ struct Args {
     /// e.g. `-- --start-minimized --enable-blink-features=MiddleClickAutoscroll`
     #[clap(allow_hyphen_values = true, last = true)]
     pub launch_args: Vec<String>,
+    
+    fluxer: Option<String>,
 }
 #[derive(clap::ValueEnum, Debug, Clone)]
 pub enum InfluxBranch {
@@ -70,7 +73,10 @@ pub async fn launch(
         None => influx_branch,
     };
 
-    let Some(fluxer_dir) = fluxer::get_fluxer(branch) else {
+    let Some(fluxer_dir) = args
+    .fluxer
+    .map(|path| FluxerPath::Filesystem(PathBuf::from(path)))
+    .or_else(|| fluxer::get_fluxer(branch)) else {
         let title = format!("No {display_name} installation found!");
         let message = format!(
             "influx couldn't find your Fluxer installation.\n\
@@ -100,15 +106,15 @@ pub async fn launch(
 
         // We can usually attempt to run Fluxer even if the downloads fail, so
         // fall back to the previous installation when one exists.
-      /*   if let Err(e) = updater::download_assets(influx_branch).await {
+        /*   if let Err(e) = updater::download_assets(influx_branch).await {
             eprintln!("[influx launcher] Failed to update influx: {e}");
 
             if !entrypoint.exists() {
                 let title = format!("Failed to update {display_name}");
                 let message = format!(
                     "influx couldn't download the latest version.\n\
-					You can try reinstalling {display_name} and try again.\n\n\
-					Error: {e}"
+                    You can try reinstalling {display_name} and try again.\n\n\
+                    Error: {e}"
                 );
 
                 show_error(&title, &message);
@@ -180,5 +186,6 @@ pub async fn launch(
         FluxerPath::FlatpakId(_) => {
             panic!("Flatpak is only supported on Linux");
         }
+        FluxerPath::String => todo!(),
     }
 }

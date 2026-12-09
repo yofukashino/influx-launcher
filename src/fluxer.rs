@@ -8,10 +8,14 @@ pub enum FluxerBranch {
     Canary,
 }
 
+
 pub enum FluxerPath {
     Filesystem(PathBuf),
     FlatpakId(FlatpakID),
+    String
 }
+
+
 
 #[cfg(windows)]
 pub fn get_fluxer(branch: FluxerBranch) -> Option<FluxerPath> {
