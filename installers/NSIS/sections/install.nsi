@@ -1,72 +1,72 @@
-Section /o "Discord Stable" InstallStable
+Section /o "Fluxer Stable" InstallStable
 
 	SetOutPath "$INSTDIR\Stable"
-	File "/oname=moonlight.exe" "${BINARIES_ROOT}\moonlight-stable.exe"
-	File "${BINARIES_ROOT}\moonlight_launcher.dll"
+	File "/oname=influx.exe" "${BINARIES_ROOT}\influx-stable.exe"
+	File "${BINARIES_ROOT}\influx_launcher.dll"
 
-	WriteRegStr HKCU "Software\moonlight Launcher\Stable" "" "$INSTDIR\Stable"
+	WriteRegStr HKCU "Software\influx Launcher\Stable" "" "$INSTDIR\Stable"
 
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight" "DisplayName" "moonlight"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight" "HelpLink" "https://moonlight-mod.github.io"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight" "InstallLocation" "$INSTDIR\Stable"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight" "InstallSource" "https://moonlight-mod.github.io"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight" "UninstallString" "$\"$INSTDIR\Uninstall moonlight.exe$\" /Stable"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight" "QuietUninstallString" "$\"$INSTDIR\Uninstall moonlight.exe$\" /Stable /S"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight" "DisplayIcon" "$INSTDIR\Stable\moonlight.exe"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx" "DisplayName" "influx"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx" "HelpLink" "https://influx-mod.github.io"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx" "InstallLocation" "$INSTDIR\Stable"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx" "InstallSource" "https://influx-mod.github.io"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx" "UninstallString" "$\"$INSTDIR\Uninstall influx.exe$\" /Stable"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx" "QuietUninstallString" "$\"$INSTDIR\Uninstall influx.exe$\" /Stable /S"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx" "DisplayIcon" "$INSTDIR\Stable\influx.exe"
 
-	CreateDirectory "$SMPROGRAMS\moonlight"
-	CreateShortCut "$SMPROGRAMS\moonlight\moonlight.lnk" "$INSTDIR\Stable\moonlight.exe" "" "$INSTDIR\Stable\moonlight.exe"
+	CreateDirectory "$SMPROGRAMS\influx"
+	CreateShortCut "$SMPROGRAMS\influx\influx.lnk" "$INSTDIR\Stable\influx.exe" "" "$INSTDIR\Stable\influx.exe"
 
 SectionEnd
 
 
-Section /o "Discord PTB" InstallPTB
+Section /o "Fluxer PTB" InstallPTB
 
 	SetOutPath "$INSTDIR\PTB"
-	File "/oname=moonlight PTB.exe" "${BINARIES_ROOT}\moonlight-ptb.exe"
-	File "${BINARIES_ROOT}\moonlight_launcher.dll"
+	File "/oname=influx PTB.exe" "${BINARIES_ROOT}\influx-ptb.exe"
+	File "${BINARIES_ROOT}\influx_launcher.dll"
 
-	WriteRegStr HKCU "Software\moonlight Launcher\PTB" "" "$INSTDIR\PTB"
+	WriteRegStr HKCU "Software\influx Launcher\PTB" "" "$INSTDIR\PTB"
 
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight PTB" "DisplayName" "moonlight PTB"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight PTB" "HelpLink" "https://moonlight-mod.github.io"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight PTB" "InstallSource" "https://moonlight-mod.github.io"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight PTB" "InstallLocation" "$INSTDIR\PTB"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight PTB" "UninstallString" "$\"$INSTDIR\Uninstall moonlight.exe$\" /PTB"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight PTB" "QuietUninstallString" "$\"$INSTDIR\Uninstall moonlight.exe$\" /PTB /S"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight PTB" "DisplayIcon" "$INSTDIR\PTB\moonlight PTB.exe"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx PTB" "DisplayName" "influx PTB"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx PTB" "HelpLink" "https://influx-mod.github.io"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx PTB" "InstallSource" "https://influx-mod.github.io"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx PTB" "InstallLocation" "$INSTDIR\PTB"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx PTB" "UninstallString" "$\"$INSTDIR\Uninstall influx.exe$\" /PTB"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx PTB" "QuietUninstallString" "$\"$INSTDIR\Uninstall influx.exe$\" /PTB /S"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx PTB" "DisplayIcon" "$INSTDIR\PTB\influx PTB.exe"
 
-	CreateDirectory "$SMPROGRAMS\moonlight"
-	CreateShortCut "$SMPROGRAMS\moonlight\moonlight PTB.lnk" "$INSTDIR\PTB\moonlight PTB.exe" "" "$INSTDIR\PTB\moonlight PTB.exe"
+	CreateDirectory "$SMPROGRAMS\influx"
+	CreateShortCut "$SMPROGRAMS\influx\influx PTB.lnk" "$INSTDIR\PTB\influx PTB.exe" "" "$INSTDIR\PTB\influx PTB.exe"
 
 SectionEnd
 
 
-Section /o "Discord Canary" InstallCanary
+Section /o "Fluxer Canary" InstallCanary
 
 	SetOutPath "$INSTDIR\Canary"
-	File "/oname=moonlight Canary.exe" "${BINARIES_ROOT}\moonlight-canary.exe"
-	File "${BINARIES_ROOT}\moonlight_launcher.dll"
+	File "/oname=influx Canary.exe" "${BINARIES_ROOT}\influx-canary.exe"
+	File "${BINARIES_ROOT}\influx_launcher.dll"
 
-	WriteRegStr HKCU "Software\moonlight Launcher\Canary" "" "$INSTDIR\Canary"
+	WriteRegStr HKCU "Software\influx Launcher\Canary" "" "$INSTDIR\Canary"
 
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight Canary" "DisplayName" "moonlight Canary"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight Canary" "HelpLink" "https://moonlight-mod.github.io"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight Canary" "InstallSource" "https://moonlight-mod.github.io"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight Canary" "InstallLocation" "$INSTDIR\Canary"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight Canary" "UninstallString" "$\"$INSTDIR\Uninstall moonlight.exe$\" /Canary"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight Canary" "QuietUninstallString" "$\"$INSTDIR\Uninstall moonlight.exe$\" /Canary /S"
-	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\moonlight Canary" "DisplayIcon" "$INSTDIR\Canary\moonlight Canary.exe"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx Canary" "DisplayName" "influx Canary"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx Canary" "HelpLink" "https://influx-mod.github.io"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx Canary" "InstallSource" "https://influx-mod.github.io"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx Canary" "InstallLocation" "$INSTDIR\Canary"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx Canary" "UninstallString" "$\"$INSTDIR\Uninstall influx.exe$\" /Canary"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx Canary" "QuietUninstallString" "$\"$INSTDIR\Uninstall influx.exe$\" /Canary /S"
+	WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\influx Canary" "DisplayIcon" "$INSTDIR\Canary\influx Canary.exe"
 
-	CreateDirectory "$SMPROGRAMS\moonlight"
-	CreateShortCut "$SMPROGRAMS\moonlight\moonlight Canary.lnk" "$INSTDIR\Canary\moonlight Canary.exe" "" "$INSTDIR\Canary\moonlight Canary.exe"
+	CreateDirectory "$SMPROGRAMS\influx"
+	CreateShortCut "$SMPROGRAMS\influx\influx Canary.lnk" "$INSTDIR\Canary\influx Canary.exe" "" "$INSTDIR\Canary\influx Canary.exe"
 
 SectionEnd
 
 Function .onInstSuccess
 
-	WriteUninstaller "$INSTDIR\Uninstall moonlight.exe"
+	WriteUninstaller "$INSTDIR\Uninstall influx.exe"
 
-	CreateDirectory "$SMPROGRAMS\moonlight"
+	CreateDirectory "$SMPROGRAMS\influx"
 
 FunctionEnd

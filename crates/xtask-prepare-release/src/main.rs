@@ -64,11 +64,11 @@ fn run_nsis_build() -> io::Result<()> {
     std::fs::create_dir_all(workspace_root.join("target").join("dist"))?;
 
     std::fs::copy(
-        nsis_dir.join("moonlight installer.exe"),
+        nsis_dir.join("influx installer.exe"),
         workspace_root
             .join("target")
             .join("release")
-            .join("moonlight installer.exe"),
+            .join("influx installer.exe"),
     )?;
 
     Ok(())

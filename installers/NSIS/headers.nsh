@@ -1,4 +1,4 @@
-!define PRODUCT_NAME "moonlight launcher"
+!define PRODUCT_NAME "influx launcher"
 !ifndef PRODUCT_VERSION
 !define PRODUCT_VERSION "0.1.11.0"
 !endif

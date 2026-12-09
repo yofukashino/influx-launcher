@@ -44,10 +44,10 @@ jobs:
       - name: Package Linux artifacts
         run: |
           mkdir -p artifacts/linux
-          cp target/release/moonlight-stable artifacts/linux/
-          cp target/release/moonlight-ptb artifacts/linux/
-          cp target/release/moonlight-canary artifacts/linux/
-          cp target/release/libmoonlight_launcher.so artifacts/linux/
+          cp target/release/influx-stable artifacts/linux/
+          cp target/release/influx-ptb artifacts/linux/
+          cp target/release/influx-canary artifacts/linux/
+          cp target/release/libinflux_launcher.so artifacts/linux/
           cp installers/linux-sh/install.sh artifacts/linux/
           mkdir -p artifacts/linux/icons
           cp installers/assets/icon-*.png artifacts/linux/icons/
@@ -56,11 +56,11 @@ jobs:
         run: |
           cd artifacts/linux
 
-          tar -czf moonlight-stable-${{ github.ref_name }}.tar.gz moonlight-stable libmoonlight_launcher.so icons
-          tar -czf moonlight-ptb-${{ github.ref_name }}.tar.gz moonlight-ptb libmoonlight_launcher.so icons
-          tar -czf moonlight-canary-${{ github.ref_name }}.tar.gz moonlight-canary libmoonlight_launcher.so icons
+          tar -czf influx-stable-${{ github.ref_name }}.tar.gz influx-stable libinflux_launcher.so icons
+          tar -czf influx-ptb-${{ github.ref_name }}.tar.gz influx-ptb libinflux_launcher.so icons
+          tar -czf influx-canary-${{ github.ref_name }}.tar.gz influx-canary libinflux_launcher.so icons
 
-          rm -r moonlight-stable moonlight-ptb moonlight-canary libmoonlight_launcher.so icons
+          rm -r influx-stable influx-ptb influx-canary libinflux_launcher.so icons
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -117,7 +117,7 @@ jobs:
       - name: Package Windows artifacts
         run: |
           mkdir -p artifacts/windows
-          cp "target/release/moonlight installer.exe" "artifacts/windows/moonlight-installer-${{ matrix.arch }}.exe"
+          cp "target/release/influx installer.exe" "artifacts/windows/influx-installer-${{ matrix.arch }}.exe"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4

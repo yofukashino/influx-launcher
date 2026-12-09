@@ -3,28 +3,24 @@ use std::path::PathBuf;
 use electron_hook::FlatpakID;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub enum DiscordBranch {
+pub enum FluxerBranch {
     Stable,
     Canary,
-    PTB,
-    Development,
 }
 
-pub enum DiscordPath {
+pub enum FluxerPath {
     Filesystem(PathBuf),
     FlatpakId(FlatpakID),
 }
 
 #[cfg(windows)]
-pub fn get_discord(branch: DiscordBranch) -> Option<DiscordPath> {
+pub fn get_fluxer(branch: FluxerBranch) -> Option<FluxerPath> {
     use crate::windows::get_latest_executable;
     let local_appdata = dirs::data_local_dir()?;
 
     let name = match branch {
-        DiscordBranch::Stable => "Discord",
-        DiscordBranch::PTB => "DiscordPTB",
-        DiscordBranch::Canary => "DiscordCanary",
-        DiscordBranch::Development => "DiscordDevelopment",
+        FluxerBranch::Stable => "Fluxer",
+        FluxerBranch::Canary => "FluxerCanary",
     };
 
     let dir = local_appdata.join(name);
@@ -35,54 +31,52 @@ pub fn get_discord(branch: DiscordBranch) -> Option<DiscordPath> {
 
     let executable = get_latest_executable(&dir).ok()?;
 
-    Some(DiscordPath::Filesystem(executable))
+    Some(FluxerPath::Filesystem(executable))
 }
 
 // In order:
-// Try ~/.local/share/<discord>
-// Try ~/.dvm/branches/<discord>
-// Try /usr/bin/discord-<discord>
+// Try ~/.local/share/<fluxer>
+// Try ~/.dvm/branches/<fluxer>
+// Try /usr/bin/fluxer-<fluxer>
 // Try checking if it's in PATH
-// Try ~/.local/share/flatpak/app/<discord>
-// Try /var/lib/flatpak/app/<discord>
+// Try ~/.local/share/flatpak/app/<fluxer>
+// Try /var/lib/flatpak/app/<fluxer>
 
 #[cfg(target_os = "linux")]
-pub fn get_discord(branch: DiscordBranch) -> Option<DiscordPath> {
+pub fn get_fluxer(branch: FluxerBranch) -> Option<FluxerPath> {
     use std::process::Command;
 
     let local_share = dirs::data_local_dir()?;
 
     // Try non-flatpak installs first.
     let (name, lower_name) = match branch {
-        DiscordBranch::Stable => ("Discord", "stable"),
-        DiscordBranch::PTB => ("DiscordPTB", "ptb"),
-        DiscordBranch::Canary => ("DiscordCanary", "canary"),
-        DiscordBranch::Development => ("DiscordDevelopment", "development"),
+        FluxerBranch::Stable => ("Fluxer", "stable"),
+        FluxerBranch::Canary => ("FluxerCanary", "canary"),
     };
 
-    // On linux, the executable is at /home/user/.local/share/DiscordCanary/DiscordCanary
+    // On linux, the executable is at /home/user/.local/share/FluxerCanary/FluxerCanary
     let executable = local_share.join(name).join(name);
 
     if executable.is_file() {
-        return Some(DiscordPath::Filesystem(executable));
+        return Some(FluxerPath::Filesystem(executable));
     }
 
     // If that doesn't work, try $HOME/.dvm/branches
     let executable = dirs::home_dir()?.join(format!(".dvm/branches/{lower_name}/{name}/{name}"));
     if executable.is_file() {
-        return Some(DiscordPath::Filesystem(executable));
+        return Some(FluxerPath::Filesystem(executable));
     }
 
-    let executable = PathBuf::from(format!("/usr/bin/discord-{lower_name}"));
+    let executable = PathBuf::from(format!("/usr/bin/fluxer-{lower_name}"));
     if executable.is_file() {
-        return Some(DiscordPath::Filesystem(executable));
+        return Some(FluxerPath::Filesystem(executable));
     }
 
     // As a last resort, try checking if it's in PATH
-    let command = if branch == DiscordBranch::Stable {
-        "discord".to_string()
+    let command = if branch == FluxerBranch::Stable {
+        "fluxer".to_string()
     } else {
-        format!("discord-{lower_name}")
+        format!("fluxer-{lower_name}")
     };
 
     let command_output = Command::new("sh")
@@ -94,20 +88,18 @@ pub fn get_discord(branch: DiscordBranch) -> Option<DiscordPath> {
     if command_output.status.success() {
         let path = String::from_utf8(command_output.stdout).ok()?;
         let path = path.trim(); // Remove any trailing newline
-        return Some(DiscordPath::Filesystem(PathBuf::from(path)));
+        return Some(FluxerPath::Filesystem(PathBuf::from(path)));
     }
 
     let flatpak_name = match branch {
-        DiscordBranch::Stable => "com.discordapp.Discord",
-        DiscordBranch::PTB => "com.discordapp.DiscordPTB",
-        DiscordBranch::Canary => "com.discordapp.DiscordCanary",
-        DiscordBranch::Development => "com.discordapp.DiscordDevelopment",
+        FluxerBranch::Stable => "app.fluxer.Fluxer",
+        FluxerBranch::Canary => "app.fluxer.FluxerCanary",
     };
 
     let flatpak_dir = local_share.join(format!("flatpak/app/{flatpak_name}/current/active/"));
 
     if flatpak_dir.is_dir() {
-        return Some(DiscordPath::FlatpakId(FlatpakID::User(
+        return Some(FluxerPath::FlatpakId(FlatpakID::User(
             flatpak_name.to_string(),
         )));
     }
@@ -117,7 +109,7 @@ pub fn get_discord(branch: DiscordBranch) -> Option<DiscordPath> {
     ));
 
     if flatpak_dir.is_dir() {
-        return Some(DiscordPath::FlatpakId(FlatpakID::System(
+        return Some(FluxerPath::FlatpakId(FlatpakID::System(
             flatpak_name.to_string(),
         )));
     }
@@ -126,6 +118,6 @@ pub fn get_discord(branch: DiscordBranch) -> Option<DiscordPath> {
 }
 
 #[cfg(target_os = "macos")]
-pub fn get_discord(name: &str) -> Option<PathBuf> {
+pub fn get_fluxer(name: &str) -> Option<PathBuf> {
     todo!();
 }

@@ -1,18 +1,18 @@
 #![windows_subsystem = "windows"]
 
-use moonlight_launcher::{discord::DiscordBranch, MoonlightBranch};
+use influx_launcher::{fluxer::FluxerBranch, InfluxBranch};
 
-static INSTANCE_ID: &str = "moonlight-stable";
-static DISCORD_BRANCH: DiscordBranch = DiscordBranch::Stable;
-static DISPLAY_NAME: &str = "moonlight Stable";
+static INSTANCE_ID: &str = "influx-stable";
+static FLUXER_BRANCH: FluxerBranch = FluxerBranch::Stable;
+static DISPLAY_NAME: &str = "influx Stable";
 
 #[tokio::main]
 async fn main() {
-    moonlight_launcher::launch(
+    influx_launcher::launch(
         INSTANCE_ID,
-        DISCORD_BRANCH,
+        FLUXER_BRANCH,
         DISPLAY_NAME,
-        MoonlightBranch::Stable,
+        InfluxBranch::Stable,
     )
     .await;
 }

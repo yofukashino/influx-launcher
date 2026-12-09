@@ -1,12 +1,12 @@
 #[cfg(windows)]
-pub static LIBRARY: &str = "moonlight_launcher.dll";
+pub static LIBRARY: &str = "influx_launcher.dll";
 
 #[cfg(not(windows))]
-pub static LIBRARY: &str = "libmoonlight_launcher.so";
+pub static LIBRARY: &str = "libinflux_launcher.so";
 
 pub static MOD_ENTRYPOINT: &str = "injector.js";
 pub static RELEASE_URL: &str =
-    "https://api.github.com/repos/moonlight-mod/moonlight/releases/latest";
+    "https://api.github.com/repos/influx-mod/influx/releases/latest";
 // TODO: Add fallback URL
 // pub static RELEASE_URL_FALLBACK: &str = "PROVIDE A FALLBACK URL FOR WHEN GITHUB IS RATELIMITED";
 pub static RELEASE_INFO_FILE: &str = "release.json";
@@ -43,7 +43,7 @@ pub fn get_library_path() -> String {
 pub fn asset_cache_dir() -> Option<std::path::PathBuf> {
     let local_appdata = dirs::data_local_dir()?;
 
-    let dir = local_appdata.join("moonlight-launcher").join("cache");
+    let dir = local_appdata.join("influx-launcher").join("cache");
 
     if !dir.exists() {
         std::fs::create_dir_all(&dir).ok()?;

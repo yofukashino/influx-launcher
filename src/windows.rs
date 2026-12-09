@@ -71,5 +71,5 @@ pub fn get_latest_executable(dir: &std::path::Path) -> Result<std::path::PathBuf
         }
     }
 
-    Err("Failed to find a valid Discord executable".into())
+    Err("Failed to find a valid Fluxer executable".into())
 }

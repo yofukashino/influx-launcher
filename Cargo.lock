@@ -773,6 +773,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "influx-launcher"
+version = "0.1.13"
+dependencies = [
+ "clap",
+ "dialog",
+ "dirs 6.0.0",
+ "electron-hook",
+ "flate2",
+ "tar",
+ "tinyjson",
+ "tokio",
+ "ureq",
+ "winapi 0.3.9",
+ "winresource",
+]
+
+[[package]]
 name = "is_executable"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -914,23 +931,6 @@ checksum = "0681853891801e4763dc252e843672faf32bcfee27a0aa3b19733902af450acc"
 dependencies = [
  "libc",
  "winapi 0.3.9",
-]
-
-[[package]]
-name = "moonlight-launcher"
-version = "0.1.13"
-dependencies = [
- "clap",
- "dialog",
- "dirs 6.0.0",
- "electron-hook",
- "flate2",
- "tar",
- "tinyjson",
- "tokio",
- "ureq",
- "winapi 0.3.9",
- "winresource",
 ]
 
 [[package]]

@@ -16,16 +16,16 @@
 
 	;Name and file
 	Name "${PRODUCT_NAME} ${PRODUCT_VERSION}"
-	OutFile "moonlight installer.exe"
+	OutFile "influx installer.exe"
 	Icon "${ASSETS_ROOT}\icon.ico"
 	Unicode True
-	BrandingText "moonlight installer"
+	BrandingText "influx installer"
 
 	;Default installation folder
-	InstallDir "$LOCALAPPDATA\moonlight-launcher"
+	InstallDir "$LOCALAPPDATA\influx-launcher"
 
 	;Get installation folder from registry if available
-	InstallDirRegKey HKCU "Software\moonlight launcher" ""
+	InstallDirRegKey HKCU "Software\influx launcher" ""
 
 	ShowInstDetails show
 	ShowUnInstDetails show
@@ -43,9 +43,9 @@
 	!define MUI_UI_HEADERIMAGE_RIGHT "${ASSETS_ROOT}\icon.bmp"
 
 	!define MUI_WELCOMEFINISHPAGE_BITMAP "${ASSETS_ROOT}\welcome.bmp"
-	!define MUI_WELCOMEPAGE_TEXT "Welcome to the moonlight installer.$\n\
+	!define MUI_WELCOMEPAGE_TEXT "Welcome to the influx installer.$\n\
 	$\n\
-	On the next screen, you will be able to pick which versions of moonlight for Discord you would like to install."
+	On the next screen, you will be able to pick which versions of influx for Fluxer you would like to install."
 
 	!define MUI_COMPONENTSPAGE_SMALLDESC
 
@@ -149,9 +149,9 @@ FunctionEnd
 ;Descriptions
 
 	;Language strings
-	LangString DESC_InstallStable ${LANG_ENGLISH} "Install moonlight for Discord Stable"
-	LangString DESC_InstallPTB ${LANG_ENGLISH} "Install moonlight for Discord PTB"
-	LangString DESC_InstallCanary ${LANG_ENGLISH} "Install moonlight for Discord Canary"
+	LangString DESC_InstallStable ${LANG_ENGLISH} "Install influx for Fluxer Stable"
+	LangString DESC_InstallPTB ${LANG_ENGLISH} "Install influx for Fluxer PTB"
+	LangString DESC_InstallCanary ${LANG_ENGLISH} "Install influx for Fluxer Canary"
 
 	;Assign language strings to sections
 	!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
@@ -161,9 +161,9 @@ FunctionEnd
 	!insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 
-	LangString DESC_UninstallStable ${LANG_ENGLISH} "Uninstall moonlight for Discord Stable"
-	LangString DESC_UninstallPTB ${LANG_ENGLISH} "Uninstall moonlight for Discord PTB"
-	LangString DESC_UninstallCanary ${LANG_ENGLISH} "Uninstall moonlight for Discord Canary"
+	LangString DESC_UninstallStable ${LANG_ENGLISH} "Uninstall influx for Fluxer Stable"
+	LangString DESC_UninstallPTB ${LANG_ENGLISH} "Uninstall influx for Fluxer PTB"
+	LangString DESC_UninstallCanary ${LANG_ENGLISH} "Uninstall influx for Fluxer Canary"
 
 	!insertmacro MUI_UNFUNCTION_DESCRIPTION_BEGIN
 		!insertmacro MUI_DESCRIPTION_TEXT ${UninstallStable} $(DESC_UninstallStable)
@@ -177,7 +177,7 @@ FunctionEnd
 !define FindProc_NOT_FOUND 1
 !define FindProc_FOUND 0
 !macro FindProc result processName
-    ExecDos::exec "%SystemRoot%\System32\tasklist /NH /FI $\"IMAGENAME eq Discord.exe$\" 2>NUL | %SystemRoot%\System32\find /I $\"Discord.exe$\"" 
+    ExecDos::exec "%SystemRoot%\System32\tasklist /NH /FI $\"IMAGENAME eq Fluxer.exe$\" 2>NUL | %SystemRoot%\System32\find /I $\"Fluxer.exe$\"" 
 	; ExecCmd::exec "%SystemRoot%\System32\tasklist /NH /FI $\"IMAGENAME eq ${processName}$\" | %SystemRoot%\System32\find /I $\"${processName}$\"" 
     Pop $0 ; The handle for the process
     ExecDos::wait $0
@@ -185,8 +185,8 @@ FunctionEnd
 !macroend
 
 
-!macro check_running_discord un
-Function ${un}CheckRunningDiscord
+!macro check_running_fluxer un
+Function ${un}CheckRunningFluxer
 	
 	SectionGetFlags ${InstallStable} $0
 	SectionGetFlags ${InstallPTB} $1
@@ -195,7 +195,7 @@ Function ${un}CheckRunningDiscord
 	IntOp $0 $0 | $1
 	IntOp $0 $0 | $2
 	${If} $0 == 0
-		MessageBox MB_OK|MB_ICONEXCLAMATION "Please select at least one version of moonlight for Discord to install."
+		MessageBox MB_OK|MB_ICONEXCLAMATION "Please select at least one version of influx for Fluxer to install."
 		Abort
 	${EndIf}
 
@@ -205,47 +205,47 @@ Function ${un}CheckRunningDiscord
 	SectionGetFlags ${InstallCanary} $2
 
 	${If} $0 & ${SF_SELECTED}
-		NsProcessW::_FindProcess "Discord.exe"
+		NsProcessW::_FindProcess "Fluxer.exe"
 		Pop $R0
 
 		${If} $R0 == 0
-			MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Discord is running. Click OK to terminate it." /SD IDOK IDCANCEL +2
-			NsProcessW::_KillProcess "Discord.exe"
+			MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Fluxer is running. Click OK to terminate it." /SD IDOK IDCANCEL +2
+			NsProcessW::_KillProcess "Fluxer.exe"
 			Abort
 		${EndIf}
 	${EndIf}
 
 	${If} $1 & ${SF_SELECTED}
-		NsProcessW::_FindProcess "DiscordPTB.exe"
+		NsProcessW::_FindProcess "FluxerPTB.exe"
 		Pop $R0
 
 		${If} $R0 == 0
-			MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Discord PTB is running. Click OK to terminate it." /SD IDOK IDCANCEL +2
-			NsProcessW::_KillProcess "DiscordPTB.exe"
+			MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Fluxer PTB is running. Click OK to terminate it." /SD IDOK IDCANCEL +2
+			NsProcessW::_KillProcess "FluxerPTB.exe"
 			Abort
 		${EndIf}
 	${EndIf}
 
 	${If} $2 & ${SF_SELECTED}
-		NsProcessW::_FindProcess "DiscordCanary.exe"
+		NsProcessW::_FindProcess "FluxerCanary.exe"
 		Pop $R0
 
 		${If} $R0 == 0
-			MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Discord Canary is running. Click OK to terminate it." /SD IDOK IDCANCEL +2
-			NsProcessW::_KillProcess "DiscordCanary.exe"
+			MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "Fluxer Canary is running. Click OK to terminate it." /SD IDOK IDCANCEL +2
+			NsProcessW::_KillProcess "FluxerCanary.exe"
 			Abort
 		${EndIf}
 	${EndIf}
 FunctionEnd
 !macroend
 
-!insertmacro check_running_discord ""
-!insertmacro check_running_discord "un."
+!insertmacro check_running_fluxer ""
+!insertmacro check_running_fluxer "un."
 
 Function InstallLeave
-	Call CheckRunningDiscord
+	Call CheckRunningFluxer
 FunctionEnd
 
 Function un.InstallLeave
-	Call un.CheckRunningDiscord
+	Call un.CheckRunningFluxer
 FunctionEnd

@@ -43,7 +43,7 @@ jobs:
           elif [[ "${{ github.event_name }}" == "workflow_run" ]]; then
             TAG_NAME=$(curl -s -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/MeguminSama/moonlight-launcher/releases/latest | \
+            https://api.github.com/repos/MeguminSama/influx-launcher/releases/latest | \
             jq -r .tag_name)
             echo "Tag name: $TAG_NAME"
             echo "version=${TAG_NAME#v}" >> $GITHUB_OUTPUT
@@ -53,9 +53,9 @@ jobs:
         run: |
           mkdir -p assets
           if [[ "${{ matrix.variant }}" != "lib" ]]; then
-            wget "https://github.com/MeguminSama/moonlight-launcher/releases/download/v${{ steps.get_version.outputs.version }}/moonlight-${{ matrix.variant }}-v${{ steps.get_version.outputs.version }}.tar.gz" -O assets/moonlight-${{ matrix.variant }}.tar.gz
+            wget "https://github.com/MeguminSama/influx-launcher/releases/download/v${{ steps.get_version.outputs.version }}/influx-${{ matrix.variant }}-v${{ steps.get_version.outputs.version }}.tar.gz" -O assets/influx-${{ matrix.variant }}.tar.gz
           else
-            wget "https://github.com/MeguminSama/moonlight-launcher/releases/download/v${{ steps.get_version.outputs.version }}/moonlight-stable-v${{ steps.get_version.outputs.version }}.tar.gz" -O assets/moonlight-lib.tar.gz
+            wget "https://github.com/MeguminSama/influx-launcher/releases/download/v${{ steps.get_version.outputs.version }}/influx-stable-v${{ steps.get_version.outputs.version }}.tar.gz" -O assets/influx-lib.tar.gz
           fi
         if: steps.get_version.outputs.version
 
@@ -63,10 +63,10 @@ jobs:
         id: sha256sum
         run: |
           if [[ "${{ matrix.variant }}" != "lib" ]]; then
-            echo "sha256=$(sha256sum assets/moonlight-${{ matrix.variant }}.tar.gz | awk '{print $1}')" >> $GITHUB_OUTPUT
-            echo "desktop_sha256=$(sha256sum .github/aur/moonlight-${{ matrix.variant }}.desktop | awk '{print $1}')" >> $GITHUB_OUTPUT
+            echo "sha256=$(sha256sum assets/influx-${{ matrix.variant }}.tar.gz | awk '{print $1}')" >> $GITHUB_OUTPUT
+            echo "desktop_sha256=$(sha256sum .github/aur/influx-${{ matrix.variant }}.desktop | awk '{print $1}')" >> $GITHUB_OUTPUT
           else
-            echo "sha256=$(sha256sum assets/moonlight-lib.tar.gz | awk '{print $1}')" >> $GITHUB_OUTPUT
+            echo "sha256=$(sha256sum assets/influx-lib.tar.gz | awk '{print $1}')" >> $GITHUB_OUTPUT
           fi
 
       - name: Create package files
@@ -75,7 +75,7 @@ jobs:
 
           if [[ "${{ matrix.variant }}" != "lib" ]]; then
             # Copy .desktop file from repository
-            cp .github/aur/moonlight-${{ matrix.variant }}.desktop pkgbuild/moonlight-${{ matrix.variant }}.desktop
+            cp .github/aur/influx-${{ matrix.variant }}.desktop pkgbuild/influx-${{ matrix.variant }}.desktop
 
             # Copy LICENSE file from repository
             cp .github/aur/LICENSE pkgbuild/LICENSE
@@ -83,21 +83,21 @@ jobs:
             # Generate PKGBUILD for launcher variants
             cat > pkgbuild/PKGBUILD <<EOF
           # Maintainer: rie_t <megumin at megu dot dev>
-          pkgname=moonlight-${{ matrix.variant }}-bin
-          _pkgname=moonlight-${{ matrix.variant }}
+          pkgname=influx-${{ matrix.variant }}-bin
+          _pkgname=influx-${{ matrix.variant }}
           pkgver=${{ steps.get_version.outputs.version }}
           pkgrel=1
-          pkgdesc="A convenient launcher for the moonlight Discord mod (${{ matrix.variant }})"
+          pkgdesc="A convenient launcher for the influx Fluxer mod (${{ matrix.variant }})"
           arch=('x86_64')
-          url="https://github.com/MeguminSama/moonlight-launcher"
+          url="https://github.com/MeguminSama/influx-launcher"
           license=("GPL-3.0-only")
           provides=("\${_pkgname}")
 
-          depends=("libmoonlight-launcher")
-          optdepends=("discord: An install of Discord is required to run the launcher")
+          depends=("libinflux-launcher")
+          optdepends=("fluxer: An install of Fluxer is required to run the launcher")
 
           source=(
-              "\$pkgname-\$pkgver.tar.gz::https://github.com/MeguminSama/moonlight-launcher/releases/download/v\${pkgver}/moonlight-${{ matrix.variant }}-v\${pkgver}.tar.gz"
+              "\$pkgname-\$pkgver.tar.gz::https://github.com/MeguminSama/influx-launcher/releases/download/v\${pkgver}/influx-${{ matrix.variant }}-v\${pkgver}.tar.gz"
               "\${_pkgname}.desktop"
           )
           sha256sums=(
@@ -106,7 +106,7 @@ jobs:
           )
 
           package() {
-              install -Dm755 "\${srcdir}/moonlight-${{ matrix.variant }}" "\${pkgdir}/usr/bin/\${_pkgname}"
+              install -Dm755 "\${srcdir}/influx-${{ matrix.variant }}" "\${pkgdir}/usr/bin/\${_pkgname}"
               install -Dm755 "\${_pkgname}.desktop" "\${pkgdir}/usr/share/applications/\${_pkgname}.desktop"
 
               _icon_sizes=("16x16" "32x32" "48x48" "64x64" "128x128" "256x256" "512x512" "1024x1024")
@@ -119,20 +119,20 @@ jobs:
           # Generate PKGBUILD for lib variant
           cat > pkgbuild/PKGBUILD <<EOF
           # Maintainer: rie_t <megumin at megu dot dev>
-          pkgname=libmoonlight-launcher-bin
+          pkgname=libinflux-launcher-bin
           pkgver=${{ steps.get_version.outputs.version }}
           pkgrel=1
-          pkgdesc="The library used by moonlight-launcher"
+          pkgdesc="The library used by influx-launcher"
           arch=('x86_64')
-          url="https://github.com/MeguminSama/moonlight-launcher"
+          url="https://github.com/MeguminSama/influx-launcher"
           license=("GPL-3.0-only")
-          provides=("libmoonlight-launcher=\${pkgver}")
+          provides=("libinflux-launcher=\${pkgver}")
 
-          source_x86_64=("\$pkgname-\$pkgver.tar.gz::https://github.com/MeguminSama/moonlight-launcher/releases/download/v\${pkgver}/moonlight-stable-v\${pkgver}.tar.gz")
+          source_x86_64=("\$pkgname-\$pkgver.tar.gz::https://github.com/MeguminSama/influx-launcher/releases/download/v\${pkgver}/influx-stable-v\${pkgver}.tar.gz")
           sha256sums_x86_64=('${{ steps.sha256sum.outputs.sha256 }}')
 
           package() {
-              install -Dm755 "\${srcdir}/libmoonlight_launcher.so" "\${pkgdir}/usr/lib/libmoonlight_launcher.so"
+              install -Dm755 "\${srcdir}/libinflux_launcher.so" "\${pkgdir}/usr/lib/libinflux_launcher.so"
           }
           EOF
           fi
@@ -151,9 +151,9 @@ jobs:
           echo "${{ secrets.AUR_SSH_PRIVATE_KEY }}" > ~/.ssh/aur_key
           chmod 600 ~/.ssh/aur_key
           if [[ "${{ matrix.variant }}" != "lib" ]]; then
-            git -c init.defaultBranch=master clone "ssh://aur@aur.archlinux.org/moonlight-${{ matrix.variant }}-bin.git" aur-${{ matrix.variant }}
+            git -c init.defaultBranch=master clone "ssh://aur@aur.archlinux.org/influx-${{ matrix.variant }}-bin.git" aur-${{ matrix.variant }}
           else
-            git -c init.defaultBranch=master clone "ssh://aur@aur.archlinux.org/libmoonlight-launcher-bin.git" aur-${{ matrix.variant }}
+            git -c init.defaultBranch=master clone "ssh://aur@aur.archlinux.org/libinflux-launcher-bin.git" aur-${{ matrix.variant }}
           fi
           cd aur-${{ matrix.variant }}
           git config user.name "GitHub Actions"

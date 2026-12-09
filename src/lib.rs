@@ -3,8 +3,8 @@ pub use electron_hook::*;
 
 pub mod app_version;
 pub mod constants;
-pub mod discord;
-pub mod updater;
+pub mod fluxer;
+
 
 // Library for the binaries to use:
 #[cfg(windows)]
@@ -14,32 +14,32 @@ pub mod windows;
 pub use windows::*;
 
 use clap::Parser;
-use discord::{DiscordBranch, DiscordPath};
+use fluxer::{FluxerBranch, FluxerPath};
 
 #[derive(clap::Parser, Debug)]
 struct Args {
     /// To use a local instance of the mod, pass the path to the mod entrypoint.
     ///
-    /// e.g. `--local "C:\\Users\\megu\\moonlight-mod\\dist\\injector.js"`
+    /// e.g. `--local "C:\\Users\\megu\\influx-mod\\dist\\injector.js"`
     #[clap(short, long)]
     pub local: Option<String>,
 
-    /// Which branch of moonlight to launch.
+    /// Which branch of influx to launch.
     ///
-    /// If you're running moonlight-stable, the default will be `stable`.
+    /// If you're running influx-stable, the default will be `stable`.
     ///
-    /// If you're running moonlight-ptb or moonlight-canary, this will be `nightly`.
+    /// If you're running  influx-canary, this will be `nightly`.
     #[clap(long, value_enum)]
-    pub branch: Option<MoonlightBranch>,
+    pub branch: Option<InfluxBranch>,
 
-    /// Optional launch arguments to pass to the Discord executable
+    /// Optional launch arguments to pass to the Fluxer executable
     ///
     /// e.g. `-- --start-minimized --enable-blink-features=MiddleClickAutoscroll`
     #[clap(allow_hyphen_values = true, last = true)]
     pub launch_args: Vec<String>,
 }
 #[derive(clap::ValueEnum, Debug, Clone)]
-pub enum MoonlightBranch {
+pub enum InfluxBranch {
     Stable,
     Nightly,
 }
@@ -59,21 +59,21 @@ fn show_error(title: &str, message: &str) {
 
 pub async fn launch(
     instance_id: &str,
-    branch: DiscordBranch,
+    branch: FluxerBranch,
     display_name: &str,
-    moonlight_branch: MoonlightBranch,
+    influx_branch: InfluxBranch,
 ) {
     let args = Args::parse();
 
-    let moonlight_branch = match args.branch {
+    let influx_branch = match args.branch {
         Some(branch) => branch,
-        None => moonlight_branch,
+        None => influx_branch,
     };
 
-    let Some(discord_dir) = discord::get_discord(branch) else {
+    let Some(fluxer_dir) = fluxer::get_fluxer(branch) else {
         let title = format!("No {display_name} installation found!");
         let message = format!(
-            "moonlight couldn't find your Discord installation.\n\
+            "influx couldn't find your Fluxer installation.\n\
 			Try reinstalling {display_name} and try again."
         );
 
@@ -87,7 +87,7 @@ pub async fn launch(
     let Some(assets_dir) = constants::asset_cache_dir() else {
         show_error(
             &format!("Failed to initialize {display_name}"),
-            "moonlight couldn't determine your data directory.",
+            "influx couldn't determine your data directory.",
         );
         return;
     };
@@ -98,15 +98,15 @@ pub async fn launch(
     } else {
         let entrypoint = assets_dir.join(constants::MOD_ENTRYPOINT);
 
-        // We can usually attempt to run Discord even if the downloads fail, so
+        // We can usually attempt to run Fluxer even if the downloads fail, so
         // fall back to the previous installation when one exists.
-        if let Err(e) = updater::download_assets(moonlight_branch).await {
-            eprintln!("[moonlight launcher] Failed to update moonlight: {e}");
+      /*   if let Err(e) = updater::download_assets(influx_branch).await {
+            eprintln!("[influx launcher] Failed to update influx: {e}");
 
             if !entrypoint.exists() {
                 let title = format!("Failed to update {display_name}");
                 let message = format!(
-                    "moonlight couldn't download the latest version.\n\
+                    "influx couldn't download the latest version.\n\
 					You can try reinstalling {display_name} and try again.\n\n\
 					Error: {e}"
                 );
@@ -116,8 +116,8 @@ pub async fn launch(
                 return;
             }
 
-            println!("[moonlight launcher] Using previous installation.");
-        }
+            println!("[influx launcher] Using previous installation.");
+        } */
 
         entrypoint
             .to_string_lossy()
@@ -129,14 +129,14 @@ pub async fn launch(
         .with_id(instance_id)
         .with_mod_entrypoint(&mod_entrypoint)
         .with_template(include_str!("./require.js"))
-        .with_wm_class(&format!("moonlight"))
+        .with_wm_class(&format!("influx"))
         .create()
     {
         Ok(asar) => asar,
         Err(e) => {
             show_error(
                 &format!("Failed to launch {display_name}"),
-                &format!("moonlight couldn't create its launcher files.\n\nError: {e}"),
+                &format!("influx couldn't create its launcher files.\n\nError: {e}"),
             );
             return;
         }
@@ -144,12 +144,12 @@ pub async fn launch(
 
     let asar_path = asar.to_string_lossy().to_string();
 
-    match discord_dir {
-        DiscordPath::Filesystem(discord_dir) => {
-            let discord_dir = discord_dir.to_string_lossy().to_string();
+    match fluxer_dir {
+        FluxerPath::Filesystem(fluxer_dir) => {
+            let fluxer_dir = fluxer_dir.to_string_lossy().to_string();
 
             if let Err(e) = electron_hook::launch(
-                &discord_dir,
+                &fluxer_dir,
                 &library_path,
                 &asar_path,
                 args.launch_args,
@@ -157,12 +157,12 @@ pub async fn launch(
             ) {
                 show_error(
                     &format!("Failed to launch {display_name}"),
-                    &format!("moonlight couldn't start Discord.\n\nError: {e}"),
+                    &format!("influx couldn't start Fluxer.\n\nError: {e}"),
                 );
             }
         }
         #[cfg(target_os = "linux")]
-        DiscordPath::FlatpakId(id) => {
+        FluxerPath::FlatpakId(id) => {
             if let Err(e) = electron_hook::launch_flatpak(
                 &id,
                 &library_path,
@@ -172,12 +172,12 @@ pub async fn launch(
             ) {
                 show_error(
                     &format!("Failed to launch {display_name}"),
-                    &format!("moonlight couldn't start Discord.\n\nError: {e}"),
+                    &format!("influx couldn't start Fluxer.\n\nError: {e}"),
                 );
             }
         }
         #[cfg(not(target_os = "linux"))]
-        DiscordPath::FlatpakId(_) => {
+        FluxerPath::FlatpakId(_) => {
             panic!("Flatpak is only supported on Linux");
         }
     }

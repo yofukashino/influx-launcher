@@ -2,14 +2,13 @@
 members = ["crates/*"]
 
 [package]
-name = "moonlight-launcher"
-description = "An easy-to-use launcher for moonlight"
-authors = ["Rie Takahashi <megumin@megu.dev>"]
+name = "influx-launcher"
+description = "An easy-to-use launcher for influx"
+authors = ["Nanakusa"]
 version = "0.1.13"
 license = "GPL-3.0"
-homepage = "https://github.com/meguminsama/moonlight-launcher"
-repository = "https://github.com/meguminsama/moonlight-launcher"
-keywords = ["moonlight", "discord", "modding", "electron", "injector"]
+repository = "https://github.com/yofukashino/influx-launcher"
+keywords = ["influx", "fluxer", "modding", "electron", "injector"]
 edition = "2021"
 
 [dependencies]
@@ -34,20 +33,16 @@ winapi = { version = "0.3.9", default-features = false, features = [
 dialog = "0.3.0"
 
 [lib]
-name = "moonlight_launcher"
+name = "influx_launcher"
 path = "src/lib.rs"
 crate-type = ["cdylib", "rlib"]
 
 [[bin]]
-name = "moonlight-stable"
+name = "influx-stable"
 path = "src/bin/stable.rs"
 
 [[bin]]
-name = "moonlight-ptb"
-path = "src/bin/ptb.rs"
-
-[[bin]]
-name = "moonlight-canary"
+name = "influx-canary"
 path = "src/bin/canary.rs"
 
 [build-dependencies]

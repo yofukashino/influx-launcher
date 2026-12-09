@@ -4,7 +4,7 @@ use std::fmt;
 use tinyjson::JsonValue;
 use tokio::task::JoinSet;
 
-use crate::{constants, MoonlightBranch};
+use crate::{constants, InfluxBranch};
 
 struct GithubRelease {
     pub tag_name: String,
@@ -146,18 +146,18 @@ fn read_cached_version(release_file: &std::path::Path) -> Option<GithubRelease> 
     })
 }
 
-pub async fn download_assets(moonlight_branch: MoonlightBranch) -> Result<(), UpdateError> {
+pub async fn download_assets(influx_branch: InfluxBranch) -> Result<(), UpdateError> {
     let assets_dir = constants::asset_cache_dir().unwrap();
     let release_file = assets_dir.join(constants::RELEASE_INFO_FILE);
 
     let current_version = read_cached_version(&release_file);
 
-    println!("[moonlight launcher] Checking for updates...");
+    println!("[influx launcher] Checking for updates...");
 
     // Fetch the appropriate release based on the branch
-    let (release, assets) = tokio::task::spawn_blocking(move || match moonlight_branch {
-        MoonlightBranch::Stable => fetch_stable_release(),
-        MoonlightBranch::Nightly => fetch_nightly_release(),
+    let (release, assets) = tokio::task::spawn_blocking(move || match influx_branch {
+        InfluxBranch::Stable => fetch_stable_release(),
+        InfluxBranch::Nightly => fetch_nightly_release(),
     })
     .await
     .map_err(|e| UpdateError::Fetch(format!("release fetch task panicked: {e}")))?
@@ -170,7 +170,7 @@ pub async fn download_assets(moonlight_branch: MoonlightBranch) -> Result<(), Up
         }
     }
 
-    println!("[moonlight launcher] An update is available... Downloading...");
+    println!("[influx launcher] An update is available... Downloading...");
 
     // Spawn all the download tasks simultaneously
     let mut tasks = JoinSet::new();
