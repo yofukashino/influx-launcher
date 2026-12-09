@@ -14,7 +14,7 @@ edition = "2021"
 [dependencies]
 clap = "4.5.27"
 dirs = "6.0.0"
-electron-hook = "0.2.2"
+electron-hook = { git = "https://github.com/yofukashino/Electron-Hook" }
 flate2 = "1.0.35"
 tar = "0.4.43"
 tinyjson = "2.5.1"
